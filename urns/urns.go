@@ -32,6 +32,9 @@ const (
 	// LineScheme is the scheme used for LINE identifiers
 	LineScheme string = "line"
 
+	// MercadoLivreScheme is the scheme used for Mercado Livre user ids
+	MercadoLivreScheme string = "mercadolivre"
+
 	// RocketChatScheme is the scheme used for RocketChat identifiers
 	RocketChatScheme string = "rocketchat"
 
@@ -83,27 +86,28 @@ const (
 
 // ValidSchemes is the set of URN schemes understood by this library
 var ValidSchemes = map[string]bool{
-	EmailScheme:      true,
-	ExternalScheme:   true,
-	FacebookScheme:   true,
-	FCMScheme:        true,
-	FreshChatScheme:  true,
-	JiochatScheme:    true,
-	LineScheme:       true,
-	RocketChatScheme: true,
-	SlackScheme:      true,
-	TelegramScheme:   true,
-	TelScheme:        true,
-	TwitterIDScheme:  true,
-	TwitterScheme:    true,
-	ViberScheme:      true,
-	VKScheme:         true,
-	WhatsAppScheme:   true,
-	WeChatScheme:     true,
-	DiscordScheme:    true,
-	WebChatScheme:    true,
-	InstagramScheme:  true,
-	TeamsScheme:      true,
+	EmailScheme:        true,
+	ExternalScheme:     true,
+	FacebookScheme:     true,
+	FCMScheme:          true,
+	FreshChatScheme:    true,
+	JiochatScheme:      true,
+	LineScheme:         true,
+	MercadoLivreScheme: true,
+	RocketChatScheme:   true,
+	SlackScheme:        true,
+	TelegramScheme:     true,
+	TelScheme:          true,
+	TwitterIDScheme:    true,
+	TwitterScheme:      true,
+	ViberScheme:        true,
+	VKScheme:           true,
+	WhatsAppScheme:     true,
+	WeChatScheme:       true,
+	DiscordScheme:      true,
+	WebChatScheme:      true,
+	InstagramScheme:    true,
+	TeamsScheme:        true,
 }
 
 // IsValidScheme checks whether the provided scheme is valid
@@ -119,6 +123,7 @@ var emailRegex = regexp.MustCompile(`^[^\s@]+@[^\s@]+$`)
 var viberRegex = regexp.MustCompile(`^[a-zA-Z0-9_=/+]{1,24}$`)
 var lineRegex = regexp.MustCompile(`^[a-zA-Z0-9_]{1,36}$`)
 var allDigitsRegex = regexp.MustCompile(`^[0-9]+$`)
+var mercadoLivreRegex = regexp.MustCompile(`^[0-9]{1,20}$`)
 var whatsappBSUIDRegex = regexp.MustCompile(`^[A-Z]{2}\.(ENT\.)?[a-zA-Z0-9]+$`)
 var freshchatRegex = regexp.MustCompile(`^[0-9a-fA-F]{8}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{12}/[0-9a-fA-F]{8}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{12}$`)
 var webchatRegex = regexp.MustCompile(`^[^\s@]+@[^\s@]+$`)
@@ -305,6 +310,11 @@ func (u URN) Validate() error {
 	case LineScheme:
 		if !lineRegex.MatchString(path) {
 			return fmt.Errorf("invalid line id: %s", path)
+		}
+
+	case MercadoLivreScheme:
+		if !mercadoLivreRegex.MatchString(path) {
+			return fmt.Errorf("invalid mercadolivre id: %s", path)
 		}
 
 	case TelegramScheme:

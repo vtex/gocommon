@@ -492,6 +492,31 @@ func TestDiscordURNs(t *testing.T) {
 	}
 }
 
+func TestMercadoLivreURNs(t *testing.T) {
+	testCases := []struct {
+		path     string
+		display  string
+		expected URN
+		hasError bool
+	}{
+		{"555666777", "", URN("mercadolivre:555666777"), false},
+		{"555666777", "COMPRADOR", URN("mercadolivre:555666777#COMPRADOR"), false},
+		{"12345678901234567890", "", URN("mercadolivre:12345678901234567890"), false},
+		{"123456789012345678901", "", NilURN, true},
+		{"55566a777", "", NilURN, true},
+		{"", "", NilURN, true},
+	}
+	for _, tc := range testCases {
+		urn, err := NewURNFromParts(MercadoLivreScheme, tc.path, "", tc.display)
+		if tc.hasError {
+			assert.Error(t, err, "expected error for %s", tc.path)
+		} else {
+			assert.NoError(t, err, "unexpected error for %s", tc.path)
+			assert.Equal(t, tc.expected, urn, "created URN mismatch for %s", tc.path)
+		}
+	}
+}
+
 func TestWebChatURNs(t *testing.T) {
 	testCases := []struct {
 		identifier string
